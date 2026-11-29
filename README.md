@@ -8,6 +8,8 @@
 
 # 🛡️ DevSecOps Lab
 
+[![Python tests](https://github.com/abdlvmx/devsecops-lab/actions/workflows/python-tests.yml/badge.svg?branch=main)](https://github.com/abdlvmx/devsecops-lab/actions/workflows/python-tests.yml)
+
 ## English
 
 A hands-on learning portfolio for DevSecOps and security engineering. This repository brings together study notes, command-line practice, and small automation scripts.
