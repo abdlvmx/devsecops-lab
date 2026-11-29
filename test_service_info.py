@@ -4,11 +4,13 @@ from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 module = runpy.run_path("service-info.py")
 is_valid_port = module["is_valid_port"]
 validate_service = module["validate_service"]
 main = module["main"]
+parse_args = module["parse_args"]
 
 class IsValidPortTests(unittest.TestCase):
     def test_valid_ports(self):
@@ -123,6 +125,18 @@ class MainFileErrorTests(unittest.TestCase):
                 "REVIEW: http on port 80 is unencrypted\n"
                 "Unencrypted services found: 1",
             )
+
+class ParseArgsTests(unittest.TestCase):
+    def test_default_services_file(self):
+        with patch("sys.argv", ["service-info.py"]):
+            args = parse_args()
+
+        self.assertEqual(args.services_file, "services.json")
+
+    def test_explicit_services_file(self):
+        with patch("sys.argv", ["service-info.py", "custom_services.json"]):
+            args = parse_args()
+        self.assertEqual(args.services_file, "custom_services.json")
 
 if __name__ == "__main__":
     unittest.main()
