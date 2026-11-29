@@ -1,4 +1,5 @@
 import json
+import argparse
 
 def is_valid_port(port):
     return type(port) is int and 1 <= port <= 65535
@@ -34,6 +35,16 @@ def validate_service(service, index):
 
     return None
 
+def parse_args():
+    parser = argparse.ArgumentParser(description="Validate and review services from a JSON file")
+    parser.add_argument(
+        "services_file",
+        nargs="?",
+        default="services.json",
+        help="Path to the services JSON file (default: services.json)",
+    )
+    return parser.parse_args()
+
 def main(services_path="services.json"):
     try:
         with open(services_path, encoding="utf-8") as file:
@@ -66,4 +77,5 @@ def main(services_path="services.json"):
     print(f"Unencrypted services found: {unencrypted_count}")
 
 if __name__ == "__main__":
-    main()
+    args = parse_args()
+    main(args.services_file)
