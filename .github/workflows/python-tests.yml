@@ -26,3 +26,20 @@ jobs:
 
       - name: Run unit tests
         run: python -m unittest discover -v
+
+  bandit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+
+      - name: Install Bandit
+        run: python -m pip install bandit
+
+      - name: Run Bandit
+        run: bandit -r . -x ./.venv
