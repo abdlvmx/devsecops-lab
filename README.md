@@ -24,6 +24,7 @@ The notes capture commands, observed output, explanations, and lessons learned. 
 | [Linux and Bash](notes/02-linux-terminal.md) | Terminal navigation, permissions, search, redirection, and shell scripting | ✅ Complete |
 | [Networking](notes/03-networking-basics.md) | DNS, TCP, HTTP/HTTPS, TLS, caching, and network diagnostics | ✅ Complete |
 | [Python automation](notes/04-python-automation.md) | Python basics, functions, URL checks, JSON, data validation, and exit codes | 🟡 In progress |
+| [Docker security](notes/05-docker-security.md) | Images and containers, non-root users, read-only filesystems, capabilities, and runtime hardening | 🟡 In progress |
 
 ### 🧪 Hands-on Exercises
 
@@ -36,6 +37,7 @@ The notes capture commands, observed output, explanations, and lessons learned. 
 | [`check-services.py`](check-services.py) | Practices iterating over a list and applying a condition |
 | [`retry-check.py`](retry-check.py) | Practices `if/else` decisions using an attempt limit |
 | [`branch-practice.md`](branch-practice.md) | Records a Git branch and merge exercise |
+| [`Dockerfile`](Dockerfile), [`.dockerignore`](.dockerignore) | Builds and hardens the `service-info.py` container |
 
 ### 🚀 Run an Example
 
@@ -57,8 +59,9 @@ Search the project README:
 - [x] Linux and Bash fundamentals
 - [x] Networking fundamentals
 - [ ] Python automation
-- [ ] Docker security
-- [ ] SAST and SCA
+- [ ] Docker security (in progress)
+- [x] SAST basics with Bandit
+- [ ] SCA
 - [ ] CI/CD security
 - [ ] OWASP and web application security
 
@@ -80,6 +83,7 @@ The scripts are small learning exercises; the repository will grow as new topics
 | [Linux и Bash](notes/02-linux-terminal.md) | Навигация в терминале, права доступа, поиск, перенаправление вывода и shell-скрипты | ✅ Завершён |
 | [Сети](notes/03-networking-basics.md) | DNS, TCP, HTTP/HTTPS, TLS, кэширование и диагностика сети | ✅ Завершён |
 | [Автоматизация на Python](notes/04-python-automation.md) | Основы Python, функции, URL, JSON, проверка данных и коды завершения | 🟡 В процессе |
+| [Безопасность Docker](notes/05-docker-security.md) | Образы и контейнеры, запуск без root, файловая система только для чтения, capabilities и ограничения запуска | 🟡 В процессе |
 
 ### 🧪 Практические упражнения
 
@@ -92,6 +96,7 @@ The scripts are small learning exercises; the repository will grow as new topics
 | [`check-services.py`](check-services.py) | Перебор списка и применение условия |
 | [`retry-check.py`](retry-check.py) | Условие `if/else` с лимитом попыток |
 | [`branch-practice.md`](branch-practice.md) | Упражнение с Git-веткой и слиянием |
+| [`Dockerfile`](Dockerfile), [`.dockerignore`](.dockerignore) | Сборка и базовое усиление защиты контейнера для `service-info.py` |
 
 ### 🚀 Примеры запуска
 
@@ -113,8 +118,9 @@ python3 http-check.py https://github.com https://raw.githubusercontent.com/abdlv
 - [x] Основы Linux и Bash
 - [x] Основы сетей
 - [ ] Автоматизация на Python
-- [ ] Безопасность Docker
-- [ ] SAST и SCA
+- [ ] Безопасность Docker (в процессе)
+- [x] Основы SAST с Bandit
+- [ ] SCA
 - [ ] Безопасность CI/CD
 - [ ] OWASP и безопасность веб-приложений
 
