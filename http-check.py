@@ -1,10 +1,16 @@
 import sys
 from urllib.error import HTTPError, URLError
 from urllib.request import urlopen
+from urllib.parse import urlsplit
 
 def check_url(url):
+    parsed_url = urlsplit(url)
+    if parsed_url.scheme not in ("http", "https") or not parsed_url.netloc:
+        print(f"{url} -> Invalid URL: only HTTP and HTTPS URLs are allowed")
+        return 1
     try:
-        with urlopen(url, timeout=10) as response:
+        # Scheme is restricted to HTTP and HTTPS above.
+        with urlopen(url, timeout=10) as response:  # nosec B310
             print(f"{url} -> HTTP {response.status}")
         return 0
     except HTTPError as error:
