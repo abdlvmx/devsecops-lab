@@ -192,6 +192,19 @@ RUN apt-get update     && apt-get install --only-upgrade -y --no-install-recomme
 
 `--ignore-unfixed` только фильтрует отчёт и не исправляет пакеты. Для этого опыта исправление `libzstd1` выполнили обновлением пакета во время сборки образа.
 
+Обнаружили, что Trivy находит `msgpack` и `urllib3` во вложенном каталоге `pip/_vendor`, поэтому `pip list` не показывает их как отдельно установленные дистрибутивы. `setuptools` не удалось найти поиском по `/usr/local/lib/python3.15` и `/usr`. Сканирование сохранённого Docker-архива воспроизвело те же Python-находки, что и сканирование локального образа.
+
+Так как приложение использует только стандартную библиотеку Python и не устанавливает сторонние зависимости, удалили pip из runtime-образа в том же слое, где обновляется `libzstd1`:
+
+```dockerfile
+RUN apt-get update \
+    && apt-get install --only-upgrade -y --no-install-recommends libzstd1 \
+    && python -m pip uninstall -y pip \
+    && rm -rf /var/lib/apt/lists/*
+```
+
+Собрали образ `devsecops-service-checker:0.4` и проверили запуск: программа вывела тот же отчёт сервисов. Trivy с `--severity HIGH,CRITICAL --ignore-unfixed` сообщил `0` уязвимостей в Debian-пакетах и не обнаружил языковых Python-файлов (`Number of language-specific files: 0`). Этот результат относится только к выбранному фильтру: `--ignore-unfixed` скрывает уязвимости без известного исправления, а сканирование не доказывает абсолютную безопасность образа.
+
 ## 💡 Что важно запомнить
 
 1. Образ — шаблон; контейнер — экземпляр образа с отдельным запуском.
