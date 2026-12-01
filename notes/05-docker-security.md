@@ -205,6 +205,36 @@ RUN apt-get update \
 
 Собрали образ `devsecops-service-checker:0.4` и проверили запуск: программа вывела тот же отчёт сервисов. Trivy с `--severity HIGH,CRITICAL --ignore-unfixed` сообщил `0` уязвимостей в Debian-пакетах и не обнаружил языковых Python-файлов (`Number of language-specific files: 0`). Этот результат относится только к выбранному фильтру: `--ignore-unfixed` скрывает уязвимости без известного исправления, а сканирование не доказывает абсолютную безопасность образа.
 
+## 📌 Фиксация базового образа по digest
+
+Тег `python:3.15-slim` может со временем указывать на другой образ. Чтобы закрепить конкретную версию, посмотрели digest и доступные платформы:
+
+```bash
+docker buildx imagetools inspect python:3.15-slim
+```
+
+Команда показала общий OCI image index с digest:
+
+```text
+sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
+```
+
+Индекс содержит платформы `linux/arm64/v8` для Mac и `linux/amd64` для GitHub Actions. Закрепили digest индекса, чтобы ссылка оставалась точной, а Docker выбирал подходящую платформу:
+
+```dockerfile
+FROM python:3.15-slim@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
+```
+
+Собрали образ `devsecops-service-checker:0.5` командой `docker build --pull`. Сборка прошла успешно. BuildKit повторно использовал кэш для шага `apt-get`, поэтому системные пакеты на этом шаге заново не обновлялись. Digest закрепляет базовый образ, но не версии пакетов, устанавливаемых через `apt`.
+
+Контейнер `0.5` успешно запустился с `--read-only`, `--cap-drop=ALL` и `--security-opt=no-new-privileges`. Trivy при сканировании командой `trivy image --severity HIGH,CRITICAL --ignore-unfixed devsecops-service-checker:0.5` сообщил 0 HIGH/CRITICAL находок по выбранному фильтру; языковых Python-файлов в образе не обнаружено.
+
+`--pull` загружает указанный базовый образ, если его нет локально, но не обновляет закреплённый digest. Для перехода на новую версию нужно проверить новый digest, заменить его и пройти сборку и сканирование. Шаги `RUN` могут быть взяты из кэша; `--no-cache` принудительно пересобирает слои, в том числе шаг с `apt-get`.
+
+Результат Trivy относится к этой сборке и выбранным параметрам. `--ignore-unfixed` исключает из отчёта уязвимости без известного исправления; нулевой результат не доказывает абсолютную безопасность образа.
+
+Дополнительно: [Docker — Building best practices: pin base image versions](https://docs.docker.com/build/building/best-practices/#pin-base-image-versions).
+
 ## ⚙️ Сборка и сканирование образа в GitHub Actions
 
 Добавили в `.github/workflows/python-tests.yml` отдельное задание `container-scan`. Оно собирает образ из Dockerfile с тегом, основанным на `github.sha`, а затем запускает Trivy Action. Для GitHub Action использовали официальный релиз `aquasecurity/trivy-action` `v0.36.0`, закреплённый на commit SHA `ed142fd0673e97e23eac54620cfb913e5ce36c25`; версию самого Trivy зафиксировали как `v0.77.0`.
@@ -235,5 +265,6 @@ RUN apt-get update \
 4. Что ограничивают `--user`, `--read-only` и `--cap-drop=ALL`?
 5. Зачем нужен `.dockerignore`?
 6. Почему тег `latest` хуже подходит для воспроизводимых сборок?
+7. Чем digest базового образа отличается от версий пакетов, устанавливаемых через `apt`?
 
-**🟢 Прогресс темы:** проверка Docker CLI и Engine; загрузка и запуск `hello-world`; различие между образом и контейнером; очистка остановленного контейнера; запуск процесса от root и UID/GID 1000; read-only файловая система; удаление capabilities; `no-new-privileges`; временный `tmpfs`; Dockerfile и `.dockerignore`; сборка и запуск `service-info.py` от UID/GID 10001; запуск приложения с дополнительными ограничениями; сканирование образа Trivy; обновление уязвимого системного пакета и удаление ненужного pip из runtime; автоматическая сборка и проверка образа в CI; обязательная проверка `Container image scan` в ruleset.
+**🟢 Прогресс темы:** проверка Docker CLI и Engine; загрузка и запуск `hello-world`; различие между образом и контейнером; очистка остановленного контейнера; запуск процесса от root и UID/GID 1000; read-only файловая система; удаление capabilities; `no-new-privileges`; временный `tmpfs`; Dockerfile и `.dockerignore`; сборка и запуск `service-info.py` от UID/GID 10001; запуск приложения с дополнительными ограничениями; сканирование образа Trivy; обновление уязвимого системного пакета и удаление ненужного pip из runtime; автоматическая сборка и проверка образа в CI; обязательная проверка `Container image scan` в ruleset; фиксация multi-platform digest базового Python-образа и повторная сборка и проверка образа `0.5`.
