@@ -30,13 +30,15 @@ The notes capture commands, observed output, explanations, and lessons learned. 
 
 | File | What it demonstrates |
 | --- | --- |
-| [`http-check.py`](http-check.py) | Checks multiple URLs, handles HTTP and connection errors, and returns useful exit codes for shell or CI use |
+| [`examples/python/http-check.py`](examples/python/http-check.py) | Checks multiple URLs, handles HTTP and connection errors, and returns useful exit codes for shell or CI use |
 | [`service-info.py`](service-info.py) | Reviews service records and counts entries marked as unencrypted |
-| [`grep-check.sh`](grep-check.sh) | Searches a file for a pattern and distinguishes matches, no matches, and errors |
-| [`permission-practice.sh`](permission-practice.sh) | Practices executable file permissions |
-| [`check-services.py`](check-services.py) | Practices iterating over a list and applying a condition |
-| [`retry-check.py`](retry-check.py) | Practices `if/else` decisions using an attempt limit |
-| [`branch-practice.md`](branch-practice.md) | Records a Git branch and merge exercise |
+| [`examples/bash/grep-check.sh`](examples/bash/grep-check.sh) | Searches a file for a pattern and distinguishes matches, no matches, and errors |
+| [`examples/bash/permission-practice.sh`](examples/bash/permission-practice.sh) | Practices executable file permissions |
+| [`examples/python/check-services.py`](examples/python/check-services.py) | Practices iterating over a list and applying a condition |
+| [`examples/python/function-practice.py`](examples/python/function-practice.py) | Practices defining and calling a function |
+| [`examples/python/main_guard_practice.py`](examples/python/main_guard_practice.py) | Demonstrates the `__main__` guard and import behavior |
+| [`examples/python/retry-check.py`](examples/python/retry-check.py) | Practices `if/else` decisions using an attempt limit |
+| [`examples/git/branch-practice.md`](examples/git/branch-practice.md) | Records a Git branch and merge exercise |
 | [`Dockerfile`](Dockerfile), [`.dockerignore`](.dockerignore) | Builds and hardens the `service-info.py` container |
 
 ### 🚀 Run an Example
@@ -44,13 +46,13 @@ The notes capture commands, observed output, explanations, and lessons learned. 
 Check URLs from Python:
 
 ```bash
-python3 http-check.py https://github.com https://raw.githubusercontent.com/abdlvmx/devsecops-lab/main/README.md
+python3 examples/python/http-check.py https://github.com https://raw.githubusercontent.com/abdlvmx/devsecops-lab/main/README.md
 ```
 
 Search the project README:
 
 ```bash
-./grep-check.sh Linux README.md
+./examples/bash/grep-check.sh Linux README.md
 ```
 
 ### 🗺️ Learning Roadmap
@@ -89,13 +91,15 @@ The scripts are small learning exercises; the repository will grow as new topics
 
 | Файл | Что демонстрирует |
 | --- | --- |
-| [`http-check.py`](http-check.py) | Проверку нескольких URL, обработку HTTP- и сетевых ошибок и коды завершения для shell/CI |
+| [`examples/python/http-check.py`](examples/python/http-check.py) | Проверку нескольких URL, обработку HTTP- и сетевых ошибок и коды завершения для shell/CI |
 | [`service-info.py`](service-info.py) | Проверку записей о сервисах и подсчёт незашифрованных |
-| [`grep-check.sh`](grep-check.sh) | Поиск шаблона в файле и различение совпадения, отсутствия совпадений и ошибки |
-| [`permission-practice.sh`](permission-practice.sh) | Практику прав на выполнение файла |
-| [`check-services.py`](check-services.py) | Перебор списка и применение условия |
-| [`retry-check.py`](retry-check.py) | Условие `if/else` с лимитом попыток |
-| [`branch-practice.md`](branch-practice.md) | Упражнение с Git-веткой и слиянием |
+| [`examples/bash/grep-check.sh`](examples/bash/grep-check.sh) | Поиск шаблона в файле и различение совпадения, отсутствия совпадений и ошибки |
+| [`examples/bash/permission-practice.sh`](examples/bash/permission-practice.sh) | Практику прав на выполнение файла |
+| [`examples/python/check-services.py`](examples/python/check-services.py) | Перебор списка и применение условия |
+| [`examples/python/function-practice.py`](examples/python/function-practice.py) | Определение и вызов функции |
+| [`examples/python/main_guard_practice.py`](examples/python/main_guard_practice.py) | Проверку блока `__main__` и поведения при импорте |
+| [`examples/python/retry-check.py`](examples/python/retry-check.py) | Условие `if/else` с лимитом попыток |
+| [`examples/git/branch-practice.md`](examples/git/branch-practice.md) | Упражнение с Git-веткой и слиянием |
 | [`Dockerfile`](Dockerfile), [`.dockerignore`](.dockerignore) | Сборка и базовое усиление защиты контейнера для `service-info.py` |
 
 ### 🚀 Примеры запуска
@@ -103,13 +107,13 @@ The scripts are small learning exercises; the repository will grow as new topics
 Проверить URL с помощью Python:
 
 ```bash
-python3 http-check.py https://github.com https://raw.githubusercontent.com/abdlvmx/devsecops-lab/main/README.md
+python3 examples/python/http-check.py https://github.com https://raw.githubusercontent.com/abdlvmx/devsecops-lab/main/README.md
 ```
 
 Найти Linux в README проекта:
 
 ```bash
-./grep-check.sh Linux README.md
+./examples/bash/grep-check.sh Linux README.md
 ```
 
 ### 🗺️ План обучения
