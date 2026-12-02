@@ -6,7 +6,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-module = runpy.run_path("service-info.py")
+REPO_ROOT = Path(__file__).resolve().parents[1]
+module = runpy.run_path(str(REPO_ROOT / "service-info.py"))
 is_valid_port = module["is_valid_port"]
 validate_service = module["validate_service"]
 main = module["main"]
