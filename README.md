@@ -24,7 +24,7 @@ The notes capture commands, observed output, explanations, and lessons learned. 
 | [Linux and Bash](notes/02-linux-terminal.md) | Terminal navigation, permissions, search, redirection, and shell scripting | ✅ Complete |
 | [Networking](notes/03-networking-basics.md) | DNS, TCP, HTTP/HTTPS, TLS, caching, and network diagnostics | ✅ Complete |
 | [Python automation](notes/04-python-automation.md) | Python basics, functions, URL checks, JSON, data validation, and exit codes | 🟡 In progress |
-| [Docker security](notes/05-docker-security.md) | Images and containers, non-root users, runtime hardening, digest-pinned base images, and Trivy CI scanning | 🟡 In progress |
+| [Docker security](notes/05-docker-security.md) | Images and containers, non-root users, runtime hardening, digest-pinned base images, Trivy CI scanning, and Dependabot updates | 🟡 In progress |
 
 ### 🧪 Hands-on Exercises
 
@@ -83,7 +83,7 @@ The scripts are small learning exercises; the repository will grow as new topics
 | [Linux и Bash](notes/02-linux-terminal.md) | Навигация в терминале, права доступа, поиск, перенаправление вывода и shell-скрипты | ✅ Завершён |
 | [Сети](notes/03-networking-basics.md) | DNS, TCP, HTTP/HTTPS, TLS, кэширование и диагностика сети | ✅ Завершён |
 | [Автоматизация на Python](notes/04-python-automation.md) | Основы Python, функции, URL, JSON, проверка данных и коды завершения | 🟡 В процессе |
-| [Безопасность Docker](notes/05-docker-security.md) | Образы и контейнеры, запуск без root, ограничения запуска, фиксация digest базового образа и сканирование Trivy в CI | 🟡 В процессе |
+| [Безопасность Docker](notes/05-docker-security.md) | Образы и контейнеры, запуск без root, ограничения запуска, фиксация digest, сканирование Trivy в CI и обновления Dependabot | 🟡 В процессе |
 
 ### 🧪 Практические упражнения
 
